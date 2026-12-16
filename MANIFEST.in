@@ -1,0 +1,3 @@
+include LICENSE NOTICE.md requirements.txt requirements-qwen.txt datasets.txt
+recursive-include licenses *.txt
+include model/Notice model/SHA256SUMS

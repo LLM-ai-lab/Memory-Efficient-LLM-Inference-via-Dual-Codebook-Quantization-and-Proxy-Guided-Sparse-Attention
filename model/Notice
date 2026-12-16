@@ -1,0 +1,8 @@
+Built with Meta Llama 3
+
+Meta Llama 3 is licensed under the Meta Llama 3 Community License, Copyright © Meta Platforms, Inc. All Rights Reserved.
+
+Llama 2 is licensed under the LLAMA 2 Community License, Copyright (c) Meta Platforms, Inc. All Rights Reserved.
+
+Qwen3.5-4B is distributed under the Apache License, Version 2.0.
+DCQ-SA converts the text decoder to dual-codebook W4 weights. The Qwen export omits non-text components.

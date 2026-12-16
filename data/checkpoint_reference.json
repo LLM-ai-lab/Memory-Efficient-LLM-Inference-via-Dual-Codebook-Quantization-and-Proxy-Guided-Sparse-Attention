@@ -1,0 +1,100 @@
+{
+  "models": {
+    "llama3_8b": {
+      "archive": "llama3_8b_dcq.tar",
+      "archive_bytes": 5631918080,
+      "archive_sha256": "9eb273e2e71aa07be1fbaa5b8438e3c24f0c98a9fe252ab935183b66c10fe049",
+      "checkpoint_config_sha256": "875ac5e425080191e0a32a22dfc4aeb1be1011f53e14a9779de8a7030142f714",
+      "packed_manifest_sha256": "aa05f51814a3eaf9844b3758db18443ce6e8c875a48824f1976eb7c6b90a4f69",
+      "packed_artifact_count": 224,
+      "packed_high_precision_sha256": "4407532bd3eb51b06b8b0650d248c05c4c1b8a8055f7d61cb0920954cfc28c8e",
+      "tokenizer_sha256": {
+        "special_tokens_map.json": "462d91939dbc37178aa5a3eae7068d1990ccc92e09f288cc71f42cdf139d69cc",
+        "tokenizer.json": "e134af98b985517b4f068e3755ae90d4e9cd2d45d328325dc503f1c6b2d06cc7",
+        "tokenizer_config.json": "da0e3a7cce6e4d787e85eb1c24d548420e0d7fe2c7a214e192795c46e40d75bb"
+      },
+      "max_position_embeddings": 32768,
+      "benchmark_context_limit": 8192,
+      "rope_scaling": {
+        "rope_type": "dynamic",
+        "factor": 4.0
+      },
+      "rope_theta": 500000.0
+    },
+    "llama2_13b": {
+      "archive": "llama2_13b_dcq.tar",
+      "archive_bytes": 7056988160,
+      "archive_sha256": "45161484994fa425a1d3acd8876c820f3dba5875bad7084596e1aff3a77f6d08",
+      "checkpoint_config_sha256": "442955f34e52926d28f6cc4fb78e969ae3f3a4c46eca740a5ba819633fccef8a",
+      "packed_manifest_sha256": "d21d3eeec2e704b9044b206aeaf00a18590ab7dddd0cd199fbd86035331aeb8f",
+      "packed_artifact_count": 280,
+      "packed_high_precision_sha256": "28722606f98434bfcda15d06948d7d9c032eb2d04ce04ab9255531ea5ada682b",
+      "tokenizer_sha256": {
+        "added_tokens.json": "39c257654f85e478a9cb3bf34da53b3e4625e7b05ce15f193fe41724fae7b825",
+        "special_tokens_map.json": "2ea88203b955648951a454e73a73967ff77ba4e79ae8ceb4400d4ab2cb040777",
+        "tokenizer.model": "9e556afd44213b6bd1be2b850ebbbd98f5481437a8021afaf58ee7fb1818d347",
+        "tokenizer_config.json": "37951d5a1e0c6a77f88c61f79972f17e889b62258aadff4c61eacd3fb567fe72"
+      },
+      "max_position_embeddings": 4096,
+      "benchmark_context_limit": 4096,
+      "rope_scaling": null
+    },
+    "qwen35_4b": {
+      "archive": "qwen35_4b_dcq.tar",
+      "archive_bytes": 4375183360,
+      "archive_sha256": "2054029a8b283ed13026004724d1d62b0010ffd0bb01bbecf5658691f9183637",
+      "checkpoint_config_sha256": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670",
+      "packed_manifest_sha256": "f25e31719defc4c463228b3d51003f6cc744e358b6f6a5acddd9c1161a09ad55",
+      "packed_artifact_count": 200,
+      "packed_high_precision_sha256": "1892f640ac1364b1ace9b464b735a3c99fafbcf6ca2cdd15480008c28ab85496",
+      "tokenizer_sha256": {
+        "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+        "merges.txt": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+        "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+        "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8",
+        "vocab.json": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+      },
+      "max_position_embeddings": 262144,
+      "benchmark_context_limit": 8192,
+      "rope_parameters": {
+        "mrope_interleaved": true,
+        "mrope_section": [
+          11,
+          11,
+          10
+        ],
+        "rope_type": "default",
+        "rope_theta": 10000000,
+        "partial_rotary_factor": 0.25
+      }
+    }
+  },
+  "runtime": {
+    "llama": {
+      "torch": "2.4.1+cu121",
+      "cuda": "12.1",
+      "transformers": "4.51.0",
+      "flash_attention": "2.6.3",
+      "tf32": false
+    },
+    "qwen35_4b": {
+      "torch": "2.4.1+cu121",
+      "cuda": "12.1",
+      "transformers": "5.3.0",
+      "flash_attention": "2.6.3",
+      "triton": "3.3.1",
+      "fla_core": "0.3.2"
+    }
+  },
+  "router": {
+    "page_size": 16,
+    "fp16_sink": 4,
+    "fp16_recent": 60,
+    "budget": "ceil(pages^(2/3))",
+    "lag": 1
+  },
+  "group_size": 128,
+  "weight_bits": 4,
+  "scale_bits": 4,
+  "gpu": "NVIDIA A800 80GB PCIe"
+}

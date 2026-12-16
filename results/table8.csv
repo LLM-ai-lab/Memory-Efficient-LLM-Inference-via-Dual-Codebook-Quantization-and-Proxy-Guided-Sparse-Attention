@@ -1,0 +1,5 @@
+model,method,rouge_l_f1,fact_token_f1,output_tok_s,gpu_kv_mib
+Llama-3-8B,DCQ-SA,20.01,13.58,71.08,560.50
+Llama-3-8B,DCQ-SA + offload,20.01,13.58,39.60,16.50
+Llama-2-13B,DCQ-SA,17.92,11.24,22.71,1878.13
+Llama-2-13B,DCQ-SA + offload,17.92,11.24,15.48,78.13

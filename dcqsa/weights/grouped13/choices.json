@@ -1,0 +1,6 @@
+{
+  "qkv": "e1_s4",
+  "gateup": "e1_s2",
+  "out": "previous",
+  "down": "e1_s12"
+}

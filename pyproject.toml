@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dcqsa"
+version = "0.2.0"
+description = "Dual-codebook quantization and sparse attention for Llama and Qwen inference"
+readme = "README.md"
+requires-python = ">=3.10,<3.12"
+dependencies = [
+  "torch==2.4.1",
+  "transformers==4.51.0",
+  "accelerate==0.28.0",
+  "numpy==1.23.4",
+  "scipy==1.13.1",
+  "ninja>=1.11",
+  "sentencepiece>=0.1.99",
+]
+
+[project.optional-dependencies]
+evaluation = ["fuzzywuzzy==0.18.0", "jieba==0.42.1", "rouge==1.0.1"]
+parquet = ["pyarrow>=14"]
+
+[project.scripts]
+dcqsa-generate = "dcqsa.cli:main"
+dcqsa-quantize = "dcqsa.quantization.search_g:main"
+dcqsa-eval = "dcqsa.evaluation.run:main"
+dcqsa-prepare = "dcqsa.evaluation.prepare:main"
+dcqsa-bench = "dcqsa.evaluation.benchmark:main"
+
+[tool.setuptools.packages.find]
+include = ["dcqsa*"]
+
+[tool.setuptools]
+license-files = ["LICENSE", "NOTICE.md", "licenses/*.txt", "model/Notice"]
+
+[tool.setuptools.package-data]
+"dcqsa.attention" = ["csrc/*.cpp", "csrc/*.cu", "csrc/*.cuh"]
+"dcqsa.attention.precision" = ["csrc/*.cpp", "csrc/*.cu", "csrc/*.cuh"]
+"dcqsa.weights" = ["csrc/*.cpp", "csrc/*.cu", "configs/*.json"]
+"dcqsa.weights.byte_pair_prefill" = ["*.cpp", "*.cu", "*.json"]
+"dcqsa.weights.prefill_mlp_fused" = ["*.cpp", "*.cu", "*.json"]
+"dcqsa.weights.grouped13" = ["*.cpp", "*.cu", "*.h", "*.json"]

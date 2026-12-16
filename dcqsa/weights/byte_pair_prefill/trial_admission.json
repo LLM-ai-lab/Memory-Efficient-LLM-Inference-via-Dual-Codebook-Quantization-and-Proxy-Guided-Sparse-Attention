@@ -1,0 +1,49 @@
+{
+  "complete": true,
+  "exploratory_model_trial": true,
+  "passed_original_five_pct_gate": false,
+  "configs": {
+    "q_proj": [
+      128,
+      1,
+      8,
+      128,
+      1
+    ],
+    "k_proj": [
+      128,
+      1,
+      8,
+      128,
+      1
+    ],
+    "o_proj": [
+      128,
+      1,
+      8,
+      128,
+      1
+    ],
+    "gate_proj": [
+      128,
+      1,
+      8,
+      128,
+      1
+    ],
+    "up_proj": [
+      128,
+      1,
+      8,
+      128,
+      1
+    ],
+    "down_proj": [
+      128,
+      1,
+      8,
+      128,
+      1
+    ]
+  }
+}

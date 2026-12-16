@@ -1,0 +1,69 @@
+{
+  "complete": true,
+  "selected": true,
+  "checks": [
+    {
+      "layer": 1,
+      "M": 17,
+      "bit_equal": true,
+      "finite": true,
+      "max_abs": 0.0
+    },
+    {
+      "layer": 1,
+      "M": 513,
+      "bit_equal": true,
+      "finite": true,
+      "max_abs": 0.0
+    },
+    {
+      "layer": 1,
+      "M": 8192,
+      "bit_equal": true,
+      "finite": true,
+      "max_abs": 0.0
+    },
+    {
+      "layer": 16,
+      "M": 17,
+      "bit_equal": true,
+      "finite": true,
+      "max_abs": 0.0
+    },
+    {
+      "layer": 16,
+      "M": 513,
+      "bit_equal": true,
+      "finite": true,
+      "max_abs": 0.0
+    },
+    {
+      "layer": 16,
+      "M": 8192,
+      "bit_equal": true,
+      "finite": true,
+      "max_abs": 0.0
+    },
+    {
+      "layer": 30,
+      "M": 17,
+      "bit_equal": true,
+      "finite": true,
+      "max_abs": 0.0
+    },
+    {
+      "layer": 30,
+      "M": 513,
+      "bit_equal": true,
+      "finite": true,
+      "max_abs": 0.0
+    },
+    {
+      "layer": 30,
+      "M": 8192,
+      "bit_equal": true,
+      "finite": true,
+      "max_abs": 0.0
+    }
+  ]
+}

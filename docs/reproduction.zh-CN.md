@@ -1,0 +1,55 @@
+# DCQ-SA 评测与复现
+
+[English](reproduction.md) · [数据准备](../data/README.md) · [论文表格](../results/README.md) · [模型说明](../model/README.zh-CN.md)
+
+## 运行范围
+
+两款 Llama 支持本地校准、W4 导出、文本生成、四项生成任务的质量评测，以及 A–D 四种配置的配对计时。Qwen3.5-4B 的文本推理支持 B、D 两种配置。选择题和困惑度评测、外部基线、独立算子剖析、CPU 卸载等实验提供论文汇总表，独立实验程序未随包发布。
+
+实验使用单张 NVIDIA A800 80 GB、PyTorch 2.4.1、CUDA 12.1 和 FlashAttention 2.6.3。两款 Llama 使用 Transformers 4.51.0。Qwen 的独立环境使用 Transformers 5.3.0、Triton 3.3.1 和 FLA 0.3.2，只有 8 层全局注意力使用稀疏 KV 路径，另外 24 层保持原有的 Gated DeltaNet 循环状态。
+
+## 权重与校准
+
+每组 128 个权重，各权重使用 4 bit 索引，每组共享 4 bit 尺度索引，名义开销为每权重 4.03125 bit。WikiText-2 的每个窗口含 2,048 个 token。校准使用 128 个训练窗口，局部验证和全模型搜索分别使用 8 个和 32 个互不重叠的验证窗口。搜索按 E、D 顺序各进行一轮。8B 使用既有的 C/D/E 候选重新搜索，独立校准可能产生不同的导出结果。
+
+本地运行目录保留源文件路径，用于检查重启前后的输入一致性。导出目录使用相对权重路径，并从配置、采样元数据和模型签名中移除本机输入路径。分发时保留底座模型的许可、署名与使用条款。
+
+[权重量化命令](../README.md#quantization) · [校准参数](../data/calibration_reference.json) · [模型指纹](../data/checkpoint_reference.json)
+
+## 任务质量
+
+论文表 5 和表 6 对每款 Llama 使用以下规模。表 4 以外的评测采用单请求。
+
+| 基准 | 样本规模 | 基准 | 样本规模 |
+|---|---:|---|---:|
+| ARC | 869 | GLUE/RTE | 277 |
+| BoolQ | 2,000 | WikiText-2 | 3,760 行源文本 |
+| MMLU | 12,042 | GSM8K | 1,319 |
+| OpenBookQA | 500 | LongBench | 4,250 |
+| PIQA | 1,838 | RULER | 800 条提示 |
+| WinoGrande | 1,267 | CrisisFACTS | 111 个事件日 |
+
+[数据指南](../data/README.md)列出公开的样本 ID 和输入哈希。RULER 与 LongBench 的命令按论文规模构建新样本。原始 800 条 RULER 输入哈希、4,250 条 LongBench ID 以及固定续写轨迹未包含在仓库中。跨方法比较时应复用同一份输入清单。不同内核和配置使用独立的输出文件。
+
+- 表 2(a) 和表 6 在相同的 RULER 集合上评测。每个窗口的四种任务各 100 条。表 2(a) 的配置依次是 `B`、`fp16_k4`、`int8_k8` 和 `D`。
+- LongBench 取 21 个任务的等权平均。核对 `overall.all_21_tasks` 后读取 `overall.macro_score_pct`。按样本数加权的结果单列为 `overall.sample_mean_score_pct`。
+- GSM8K 采用贪心生成，遇到 EOS 或生成 256 个 token 时停止，按最终答案精确匹配评分。可用 `--gsm8k-stop-on-question` 额外启用下一题停止条件。
+- CrisisFACTS 遇到 EOS 或生成 96 个 token 时停止。13B 输入上限为 4,000 个 token。ROUGE-L F1 对照拼接后的参考事实，Fact F1 对各条参考事实的 token F1 求平均。总体成绩包含空输出。配对成绩按事件日 ID 连接两种方法，只统计双方输出均非空的记录。
+
+[评测命令与示例](reproduction.md#task-quality)
+
+## 计时规则
+
+`dcqsa-bench` 读取包含 `id`、`input_ids` 和 `output` 的 JSON 文件。固定续写时提供与输出长度一致的 `reference_ids`。批量输入必须等长。默认轮换执行顺序，计时五轮。模型加载、预热和缓存创建在当前计时区间之外，首词选取计入预填充。`--legacy-decode` 只切换 Llama 解码内核。8B 的 16,384 token 长轨迹实验需要匹配的 dynamic RoPE 配置和 `--context-limit 16384`。
+
+| 论文表格 | 统计范围 |
+|---|---|
+| 2(b) | 6 组负载、4 种配置，每种配置 5 轮配对计时。Attn+KV 另取开头、中间和末尾各 32 步。 |
+| 3 | 路由耗时重复 3 次。DCQ 的路由质量指标排除刷新步，Quest 包含全部步骤。 |
+| 4 | 输入 1,024、输出 48 个 token，每组尝试 5 轮，检索另用 128 条提示。独立剖析覆盖 47 个解码步。部分配对与批量试验使用共享 GPU。保留 OOM，基线失败时不计算对应加速比。 |
+| 7(a) | 原计时器在首词选取之前结束预填充计时，吞吐量计入输入和输出。论文对应的 RULER 和 CrisisFACTS 计时样本分别为 16 条提示和 16 个事件日。 |
+| 7(b) | 输入和输出各 1,024 个 token，优化解码路径每种配置计时一次。论文的墙钟包含缓存创建，当前命令在建缓存后开始计时。 |
+| 8 | 独立卸载实验每模型使用 6 个事件日，重复 3 次。 |
+| 9 | Qwen 的 RULER 和 CrisisFACTS 评测分别使用 16 条提示和 16 个事件日。 |
+
+表 4 中 13B 在 batch 32 下的解码单步加速为 3.64×，含预填充的整批加速为 1.05×。对比时应使用同一计时范围和相同的有效轮次。[计时命令](reproduction.md#fixed-trajectory-timing)

@@ -1,0 +1,41 @@
+# DCQ-SA dataset download links. Python dependencies are in requirements.txt.
+
+# LongBench v1 (ModelScope)
+https://www.modelscope.cn/datasets/ZhipuAI/LongBench
+
+# RULER (official NVIDIA generator and benchmark inputs)
+https://github.com/NVIDIA/RULER
+# RULER (ModelScope hosted benchmark collection)
+https://www.modelscope.cn/datasets/LCM_group/LOOMBench
+
+# CrisisFACTS 2022 and 2023 (TREC and annotation files)
+https://trec.nist.gov/data/crisis2022.html
+https://trec.nist.gov/data/crisis2023.html
+https://github.com/crisisfacts/utilities/blob/main/03-Evaluation/2023/01-mergeAnnotations/final-annotated-facts-results.json
+
+# WikiText-2 raw (ModelScope)
+https://www.modelscope.cn/datasets/Salesforce/wikitext
+
+# GSM8K (ModelScope)
+https://www.modelscope.cn/datasets/modelscope/gsm8k
+
+# GLUE (ModelScope)
+https://www.modelscope.cn/datasets/nyu-mll/glue
+
+# MMLU (ModelScope)
+https://www.modelscope.cn/datasets/cais/mmlu
+
+# BoolQ (ModelScope)
+https://www.modelscope.cn/datasets/google/boolq
+
+# AI2 ARC (ModelScope)
+https://www.modelscope.cn/datasets/allenai/ai2_arc
+
+# OpenBookQA (ModelScope)
+https://www.modelscope.cn/datasets/allenai/openbookqa
+
+# PIQA (ModelScope)
+https://www.modelscope.cn/datasets/opencompass/piqa
+
+# WinoGrande (ModelScope)
+https://www.modelscope.cn/datasets/allenai/winogrande

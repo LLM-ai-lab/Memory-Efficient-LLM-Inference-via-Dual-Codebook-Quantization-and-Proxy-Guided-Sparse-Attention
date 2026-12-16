@@ -1,0 +1,32 @@
+{
+  "shapes": {
+    "4096x4096": {
+      "splits": 8,
+      "replicas": 32,
+      "threads": 256,
+      "outs": 8,
+      "blocks": 324
+    },
+    "1024x4096": {
+      "splits": 16,
+      "replicas": 4,
+      "threads": 256,
+      "outs": 4,
+      "blocks": 256
+    },
+    "14336x4096": {
+      "splits": 16,
+      "replicas": 4,
+      "threads": 128,
+      "outs": 8,
+      "blocks": 324
+    },
+    "4096x14336": {
+      "splits": 8,
+      "replicas": 32,
+      "threads": 256,
+      "outs": 8,
+      "blocks": 324
+    }
+  }
+}

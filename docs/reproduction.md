@@ -1,0 +1,84 @@
+# DCQ-SA evaluation guide
+
+[中文](reproduction.zh-CN.md) · [Data preparation](../data/README.md) · [Paper tables](../results/README.md) · [Weight packages](../model/README.md)
+
+## Scope
+
+The Llama commands support local W4 calibration, generation, quality evaluation on four generation benchmarks, and paired timing for arms A–D. The [Qwen environment](../model/README.md#qwen35-4b-inference) supports single-request text generation for arms B and D. The paper tables also cover multiple-choice and perplexity scoring, third-party baselines, operator profiling and CPU offloading. This release provides table values for those experiments without the separate experiment runners.
+
+## Environment and models
+
+| Model | Benchmark limit | Transformers | Runtime |
+|---|---:|---|---|
+| Llama-3-8B Instruct | 8,192 | 4.51.0 | [Llama setup](../README.md#installation), dynamic RoPE for extended fixed trajectories |
+| Llama-2-13B base | 4,096 | 4.51.0 | Native context window |
+| Qwen3.5-4B text | 8,192 | 5.3.0 | Triton 3.3.1, FLA 0.3.2 in a separate environment |
+
+The experiments used one NVIDIA A800 80 GB GPU, PyTorch 2.4.1, CUDA 12.1 and FlashAttention 2.6.3. Use the [archive checksums](../model/SHA256SUMS) and [model fingerprints](../data/checkpoint_reference.json) to identify the exports. Qwen maintains KV states for its eight global attention layers. The 24 Gated DeltaNet layers keep their recurrent state.
+
+## Weight search
+
+Use separate WikiText-2 training and validation files. Each window contains 2,048 tokens. The search uses 128 training windows, eight local validation windows and 32 separate windows for the model-level loss. Candidate E is tested before D in a single pass of each family. Group size 128 and two 4-bit indices give 4.03125 nominal bits per quantized weight. The original 8B search used existing C/D/E candidates. Fresh calibration can produce a different export.
+
+[Quantization commands](../README.md#quantization) · [Calibration settings](../data/calibration_reference.json)
+
+Keep the run directory private. It retains source paths for consistency checks. The final export stores portable metadata and relative matrix paths. Share the model directory together with the applicable license and attribution.
+
+## Task quality
+
+The paper uses batch size 1 except for the static batches in Table 4. For Tables 5 and 6 the per-model counts are as follows.
+
+| Benchmark | Llama sample size | Benchmark | Llama sample size |
+|---|---:|---|---:|
+| ARC | 869 | GLUE/RTE | 277 |
+| BoolQ | 2,000 | WikiText-2 | 3,760 source lines |
+| MMLU | 12,042 | GSM8K | 1,319 |
+| OpenBookQA | 500 | LongBench | 4,250 |
+| PIQA | 1,838 | RULER | 800 prompts |
+| WinoGrande | 1,267 | CrisisFACTS | 111 event days |
+
+The counts describe the paper. The [data guide](../data/README.md) identifies the input fingerprints included with this release. To compare methods, keep the same tokenizer, prompt formatting, IDs and order. Use a distinct output path for each configuration and backend. Completed evaluations are reused only if the metadata matches.
+
+```bash
+CUDA_VISIBLE_DEVICES=0 dcqsa-eval --model-name llama2_13b --arm D --legacy-decode \
+  --export model/llama2_13b_dcq --dataset ruler \
+  --manifest data/local/ruler_llama2_13b/manifest.jsonl \
+  --fail-on-truncation --output runs/ruler_13b_d.json
+
+CUDA_VISIBLE_DEVICES=0 dcqsa-eval --model-name llama2_13b --arm D --legacy-decode \
+  --export model/llama2_13b_dcq --dataset crisisfacts \
+  --manifest data/local/crisisfacts111.jsonl \
+  --parity-csv data/manifests/crisisfacts_llama2_13b_parity.csv \
+  --output runs/crisisfacts_13b_d.json
+```
+
+- Table 2(a) uses the Table 6 RULER sample. Run `--arm B`, `--arm fp16_k4`, `--arm int8_k8` and `--arm D` on the same manifest. Keep all eight task/window cells equally represented.
+- LongBench averages 21 task scores equally. Use `--dataset longbench` and the prepared JSONL file.
+- GSM8K uses greedy decoding and exact match at EOS or 256 tokens. Use `--dataset gsm8k`.
+- CrisisFACTS uses greedy decoding to EOS or 96 tokens. ROUGE-L F1 compares the prediction with the concatenated facts. Fact F1 averages token F1 over individual references. For the paired comparison, join FP16 and DCQ-SA predictions by event-day ID and keep pairs with both summaries nonempty. The overall score includes empty predictions.
+
+## Fixed-trajectory timing
+
+Use one visible GPU. The default benchmark rotates the arm order and runs five rounds. Create a UTF-8 JSON file with `id`, `input_ids` and `output`. Each input is a list of token IDs. A static batch uses a rectangular list of lists. For replay, include `reference_ids` with exactly `output` tokens for every request. Omitting it gives fixed-length greedy decoding. The original token trajectories are not bundled. A new trajectory defines a separate measurement.
+
+```bash
+CUDA_VISIBLE_DEVICES=0 dcqsa-bench --model-name llama3_8b \
+  --model checkpoints/llama3_8b --export model/llama3_8b_dcq \
+  --arms ABCD --legacy-decode --manifest data/local/case.json \
+  --rounds 5 --output runs/paired.json
+python scripts/summarize_timing.py runs/paired.json
+```
+
+For a 15,360/1,024 or 1,024/15,360 load, add `--context-limit 16384` and use the matching 8B dynamic RoPE configuration on both paths. The timer records CUDA events and synchronized wall time. Loading, warmup and cache allocation precede timing. Prefill includes the first token selection. A request with 1,024 output tokens has 1,023 decode steps. Use `--legacy-decode` to select the earlier Llama decode kernels. This switch leaves the timer boundaries unchanged.
+
+| Table | Protocol |
+|---|---|
+| 2(b) | Six fixed trajectories, four arms and five paired trials per configuration. Time ratios use medians on common successful rounds. The separate Attn+KV profile samples the first, middle and last 32 steps. |
+| 3 | Three repetitions for routing runtime. Routing metrics exclude refresh steps for DCQ. Quest includes all steps. |
+| 4 | 1,024 input tokens, 48 output tokens, five attempts per configuration. Retrieval uses 128 prompts. Attn+KV covers all 47 steps. Some paired and batch trials used a shared GPU. OOM has no speedup against the failed baseline. |
+| 7(a) | Original CUDA-event timer with prefill ending before first-token selection. The reported timing protocol uses 16 RULER prompts and 16 CrisisFACTS event days. Use total input plus output tokens for throughput. |
+| 7(b) | One fixed 1,024/1,024 request per configuration, using the optimized Llama path. The reported wall interval includes cache creation. The current CLI starts its wall timer after cache construction. |
+| 8 | Separate resident/offload comparison on six event days per model with three repetitions. |
+| 9 | Qwen uses 16 RULER prompts and 16 CrisisFACTS event days in the reported evaluation. |
+
+A decode-step speedup measures the time per incremental forward pass. The full-request speedup also includes prefill. In the 13B batch-32 row of [Table 4](../results/table4.csv) the respective ratios are 3.64× and 1.05×.

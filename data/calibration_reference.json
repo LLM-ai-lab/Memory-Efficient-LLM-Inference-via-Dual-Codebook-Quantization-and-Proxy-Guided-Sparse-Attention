@@ -1,0 +1,66 @@
+{
+  "llama3_8b": {
+    "sequence_length": 2048,
+    "calibration_samples": 128,
+    "local_validation_samples": 8,
+    "search_samples": 32,
+    "seed": 0,
+    "search_seed": 1,
+    "rotation_seed": 20251101,
+    "damping": 0.01,
+    "mse_grid": 20,
+    "outer_rounds": 2,
+    "cg_steps": 8,
+    "origin": "import-existing-CDE-with-fresh-search",
+    "validation_data_filename": "validation-00000-of-00001.parquet",
+    "validation_tokens": {
+      "token_sha256": "12e9d07cba783212d60bd08f939ef65d54bdb8e150dacd55c3d43ad3e850e13b",
+      "tokens": 252852
+    },
+    "block_counts": {
+      "C": 14,
+      "D": 9,
+      "E": 9
+    },
+    "schedule": [
+      "E",
+      "D"
+    ],
+    "passes": 1
+  },
+  "llama2_13b": {
+    "train_data_sha256": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7",
+    "validation_data_sha256": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c",
+    "sequence_length": 2048,
+    "calibration_samples": 128,
+    "local_validation_samples": 8,
+    "search_samples": 32,
+    "seed": 0,
+    "search_seed": 1,
+    "rotation_seed": 20251101,
+    "damping": 0.01,
+    "mse_grid": 20,
+    "outer_rounds": 2,
+    "cg_steps": 8,
+    "train_data_filename": "train-00000-of-00001.parquet",
+    "validation_data_filename": "validation-00000-of-00001.parquet",
+    "train_tokens": {
+      "token_sha256": "42a1a4b270847522894eed58d1813c84925bd4b3c1ce45983624e0d32d201cce",
+      "tokens": 2874558
+    },
+    "validation_tokens": {
+      "token_sha256": "6823ce9e6f7049b1c5f5a8fe8013ebc90a84d9fe6c60be9743fdf6fde36f0212",
+      "tokens": 299963
+    },
+    "block_counts": {
+      "C": 15,
+      "D": 10,
+      "E": 15
+    },
+    "schedule": [
+      "E",
+      "D"
+    ],
+    "passes": 1
+  }
+}

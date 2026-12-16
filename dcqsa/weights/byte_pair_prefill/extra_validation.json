@@ -1,0 +1,855 @@
+{
+  "complete": true,
+  "scope": "Extra K/O/up: O uses captured Q as matched-width stress input and up uses captured gate input; K64 with byte-aligned pair indices; unchanged 4-bit packing size and exact FP16 arithmetic with unchanged device arithmetic; no 16-tile launch cap; complete Linear raw-bit comparisons",
+  "extra_quantization": false,
+  "dense_weight_cache": false,
+  "table_checks": [],
+  "fragment_checks": [],
+  "linear_checks": [
+    {
+      "layer": 0,
+      "leaf": "k_proj",
+      "M": 17,
+      "config": [
+        128,
+        1,
+        8,
+        128,
+        1
+      ],
+      "bit_equal": true,
+      "finite": true,
+      "relative_l2": 0.0
+    },
+    {
+      "layer": 0,
+      "leaf": "k_proj",
+      "M": 80,
+      "config": [
+        128,
+        1,
+        8,
+        128,
+        1
+      ],
+      "bit_equal": true,
+      "finite": true,
+      "relative_l2": 0.0
+    },
+    {
+      "layer": 0,
+      "leaf": "k_proj",
+      "M": 513,
+      "config": [
+        128,
+        1,
+        8,
+        128,
+        1
+      ],
+      "bit_equal": true,
+      "finite": true,
+      "relative_l2": 0.0
+    },
+    {
+      "layer": 0,
+      "leaf": "k_proj",
+      "M": 2048,
+      "config": [
+        128,
+        1,
+        8,
+        128,
+        1
+      ],
+      "bit_equal": true,
+      "finite": true,
+      "relative_l2": 0.0
+    },
+    {
+      "layer": 0,
+      "leaf": "k_proj",
+      "M": 8192,
+      "config": [
+        128,
+        1,
+        8,
+        128,
+        1
+      ],
+      "bit_equal": true,
+      "finite": true,
+      "relative_l2": 0.0
+    },
+    {
+      "layer": 0,
+      "leaf": "k_proj",
+      "M": 8321,
+      "config": [
+        128,
+        1,
+        8,
+        128,
+        1
+      ],
+      "bit_equal": true,
+      "finite": true,
+      "relative_l2": 0.0
+    },
+    {
+      "layer": 0,
+      "leaf": "o_proj",
+      "M": 17,
+      "config": [
+        128,
+        1,
+        8,
+        128,
+        1
+      ],
+      "bit_equal": true,
+      "finite": true,
+      "relative_l2": 0.0
+    },
+    {
+      "layer": 0,
+      "leaf": "o_proj",
+      "M": 80,
+      "config": [
+        128,
+        1,
+        8,
+        128,
+        1
+      ],
+      "bit_equal": true,
+      "finite": true,
+      "relative_l2": 0.0
+    },
+    {
+      "layer": 0,
+      "leaf": "o_proj",
+      "M": 513,
+      "config": [
+        128,
+        1,
+        8,
+        128,
+        1
+      ],
+      "bit_equal": true,
+      "finite": true,
+      "relative_l2": 0.0
+    },
+    {
+      "layer": 0,
+      "leaf": "o_proj",
+      "M": 2048,
+      "config": [
+        128,
+        1,
+        8,
+        128,
+        1
+      ],
+      "bit_equal": true,
+      "finite": true,
+      "relative_l2": 0.0
+    },
+    {
+      "layer": 0,
+      "leaf": "o_proj",
+      "M": 8192,
+      "config": [
+        128,
+        1,
+        8,
+        128,
+        1
+      ],
+      "bit_equal": true,
+      "finite": true,
+      "relative_l2": 0.0
+    },
+    {
+      "layer": 0,
+      "leaf": "o_proj",
+      "M": 8321,
+      "config": [
+        128,
+        1,
+        8,
+        128,
+        1
+      ],
+      "bit_equal": true,
+      "finite": true,
+      "relative_l2": 0.0
+    },
+    {
+      "layer": 0,
+      "leaf": "up_proj",
+      "M": 17,
+      "config": [
+        128,
+        1,
+        8,
+        128,
+        1
+      ],
+      "bit_equal": true,
+      "finite": true,
+      "relative_l2": 0.0
+    },
+    {
+      "layer": 0,
+      "leaf": "up_proj",
+      "M": 80,
+      "config": [
+        128,
+        1,
+        8,
+        128,
+        1
+      ],
+      "bit_equal": true,
+      "finite": true,
+      "relative_l2": 0.0
+    },
+    {
+      "layer": 0,
+      "leaf": "up_proj",
+      "M": 513,
+      "config": [
+        128,
+        1,
+        8,
+        128,
+        1
+      ],
+      "bit_equal": true,
+      "finite": true,
+      "relative_l2": 0.0
+    },
+    {
+      "layer": 0,
+      "leaf": "up_proj",
+      "M": 2048,
+      "config": [
+        128,
+        1,
+        8,
+        128,
+        1
+      ],
+      "bit_equal": true,
+      "finite": true,
+      "relative_l2": 0.0
+    },
+    {
+      "layer": 0,
+      "leaf": "up_proj",
+      "M": 8192,
+      "config": [
+        128,
+        1,
+        8,
+        128,
+        1
+      ],
+      "bit_equal": true,
+      "finite": true,
+      "relative_l2": 0.0
+    },
+    {
+      "layer": 0,
+      "leaf": "up_proj",
+      "M": 8321,
+      "config": [
+        128,
+        1,
+        8,
+        128,
+        1
+      ],
+      "bit_equal": true,
+      "finite": true,
+      "relative_l2": 0.0
+    },
+    {
+      "layer": 15,
+      "leaf": "k_proj",
+      "M": 17,
+      "config": [
+        128,
+        1,
+        8,
+        128,
+        1
+      ],
+      "bit_equal": true,
+      "finite": true,
+      "relative_l2": 0.0
+    },
+    {
+      "layer": 15,
+      "leaf": "k_proj",
+      "M": 80,
+      "config": [
+        128,
+        1,
+        8,
+        128,
+        1
+      ],
+      "bit_equal": true,
+      "finite": true,
+      "relative_l2": 0.0
+    },
+    {
+      "layer": 15,
+      "leaf": "k_proj",
+      "M": 513,
+      "config": [
+        128,
+        1,
+        8,
+        128,
+        1
+      ],
+      "bit_equal": true,
+      "finite": true,
+      "relative_l2": 0.0
+    },
+    {
+      "layer": 15,
+      "leaf": "k_proj",
+      "M": 2048,
+      "config": [
+        128,
+        1,
+        8,
+        128,
+        1
+      ],
+      "bit_equal": true,
+      "finite": true,
+      "relative_l2": 0.0
+    },
+    {
+      "layer": 15,
+      "leaf": "k_proj",
+      "M": 8192,
+      "config": [
+        128,
+        1,
+        8,
+        128,
+        1
+      ],
+      "bit_equal": true,
+      "finite": true,
+      "relative_l2": 0.0
+    },
+    {
+      "layer": 15,
+      "leaf": "k_proj",
+      "M": 8321,
+      "config": [
+        128,
+        1,
+        8,
+        128,
+        1
+      ],
+      "bit_equal": true,
+      "finite": true,
+      "relative_l2": 0.0
+    },
+    {
+      "layer": 15,
+      "leaf": "o_proj",
+      "M": 17,
+      "config": [
+        128,
+        1,
+        8,
+        128,
+        1
+      ],
+      "bit_equal": true,
+      "finite": true,
+      "relative_l2": 0.0
+    },
+    {
+      "layer": 15,
+      "leaf": "o_proj",
+      "M": 80,
+      "config": [
+        128,
+        1,
+        8,
+        128,
+        1
+      ],
+      "bit_equal": true,
+      "finite": true,
+      "relative_l2": 0.0
+    },
+    {
+      "layer": 15,
+      "leaf": "o_proj",
+      "M": 513,
+      "config": [
+        128,
+        1,
+        8,
+        128,
+        1
+      ],
+      "bit_equal": true,
+      "finite": true,
+      "relative_l2": 0.0
+    },
+    {
+      "layer": 15,
+      "leaf": "o_proj",
+      "M": 2048,
+      "config": [
+        128,
+        1,
+        8,
+        128,
+        1
+      ],
+      "bit_equal": true,
+      "finite": true,
+      "relative_l2": 0.0
+    },
+    {
+      "layer": 15,
+      "leaf": "o_proj",
+      "M": 8192,
+      "config": [
+        128,
+        1,
+        8,
+        128,
+        1
+      ],
+      "bit_equal": true,
+      "finite": true,
+      "relative_l2": 0.0
+    },
+    {
+      "layer": 15,
+      "leaf": "o_proj",
+      "M": 8321,
+      "config": [
+        128,
+        1,
+        8,
+        128,
+        1
+      ],
+      "bit_equal": true,
+      "finite": true,
+      "relative_l2": 0.0
+    },
+    {
+      "layer": 15,
+      "leaf": "up_proj",
+      "M": 17,
+      "config": [
+        128,
+        1,
+        8,
+        128,
+        1
+      ],
+      "bit_equal": true,
+      "finite": true,
+      "relative_l2": 0.0
+    },
+    {
+      "layer": 15,
+      "leaf": "up_proj",
+      "M": 80,
+      "config": [
+        128,
+        1,
+        8,
+        128,
+        1
+      ],
+      "bit_equal": true,
+      "finite": true,
+      "relative_l2": 0.0
+    },
+    {
+      "layer": 15,
+      "leaf": "up_proj",
+      "M": 513,
+      "config": [
+        128,
+        1,
+        8,
+        128,
+        1
+      ],
+      "bit_equal": true,
+      "finite": true,
+      "relative_l2": 0.0
+    },
+    {
+      "layer": 15,
+      "leaf": "up_proj",
+      "M": 2048,
+      "config": [
+        128,
+        1,
+        8,
+        128,
+        1
+      ],
+      "bit_equal": true,
+      "finite": true,
+      "relative_l2": 0.0
+    },
+    {
+      "layer": 15,
+      "leaf": "up_proj",
+      "M": 8192,
+      "config": [
+        128,
+        1,
+        8,
+        128,
+        1
+      ],
+      "bit_equal": true,
+      "finite": true,
+      "relative_l2": 0.0
+    },
+    {
+      "layer": 15,
+      "leaf": "up_proj",
+      "M": 8321,
+      "config": [
+        128,
+        1,
+        8,
+        128,
+        1
+      ],
+      "bit_equal": true,
+      "finite": true,
+      "relative_l2": 0.0
+    },
+    {
+      "layer": 31,
+      "leaf": "k_proj",
+      "M": 17,
+      "config": [
+        128,
+        1,
+        8,
+        128,
+        1
+      ],
+      "bit_equal": true,
+      "finite": true,
+      "relative_l2": 0.0
+    },
+    {
+      "layer": 31,
+      "leaf": "k_proj",
+      "M": 80,
+      "config": [
+        128,
+        1,
+        8,
+        128,
+        1
+      ],
+      "bit_equal": true,
+      "finite": true,
+      "relative_l2": 0.0
+    },
+    {
+      "layer": 31,
+      "leaf": "k_proj",
+      "M": 513,
+      "config": [
+        128,
+        1,
+        8,
+        128,
+        1
+      ],
+      "bit_equal": true,
+      "finite": true,
+      "relative_l2": 0.0
+    },
+    {
+      "layer": 31,
+      "leaf": "k_proj",
+      "M": 2048,
+      "config": [
+        128,
+        1,
+        8,
+        128,
+        1
+      ],
+      "bit_equal": true,
+      "finite": true,
+      "relative_l2": 0.0
+    },
+    {
+      "layer": 31,
+      "leaf": "k_proj",
+      "M": 8192,
+      "config": [
+        128,
+        1,
+        8,
+        128,
+        1
+      ],
+      "bit_equal": true,
+      "finite": true,
+      "relative_l2": 0.0
+    },
+    {
+      "layer": 31,
+      "leaf": "k_proj",
+      "M": 8321,
+      "config": [
+        128,
+        1,
+        8,
+        128,
+        1
+      ],
+      "bit_equal": true,
+      "finite": true,
+      "relative_l2": 0.0
+    },
+    {
+      "layer": 31,
+      "leaf": "o_proj",
+      "M": 17,
+      "config": [
+        128,
+        1,
+        8,
+        128,
+        1
+      ],
+      "bit_equal": true,
+      "finite": true,
+      "relative_l2": 0.0
+    },
+    {
+      "layer": 31,
+      "leaf": "o_proj",
+      "M": 80,
+      "config": [
+        128,
+        1,
+        8,
+        128,
+        1
+      ],
+      "bit_equal": true,
+      "finite": true,
+      "relative_l2": 0.0
+    },
+    {
+      "layer": 31,
+      "leaf": "o_proj",
+      "M": 513,
+      "config": [
+        128,
+        1,
+        8,
+        128,
+        1
+      ],
+      "bit_equal": true,
+      "finite": true,
+      "relative_l2": 0.0
+    },
+    {
+      "layer": 31,
+      "leaf": "o_proj",
+      "M": 2048,
+      "config": [
+        128,
+        1,
+        8,
+        128,
+        1
+      ],
+      "bit_equal": true,
+      "finite": true,
+      "relative_l2": 0.0
+    },
+    {
+      "layer": 31,
+      "leaf": "o_proj",
+      "M": 8192,
+      "config": [
+        128,
+        1,
+        8,
+        128,
+        1
+      ],
+      "bit_equal": true,
+      "finite": true,
+      "relative_l2": 0.0
+    },
+    {
+      "layer": 31,
+      "leaf": "o_proj",
+      "M": 8321,
+      "config": [
+        128,
+        1,
+        8,
+        128,
+        1
+      ],
+      "bit_equal": true,
+      "finite": true,
+      "relative_l2": 0.0
+    },
+    {
+      "layer": 31,
+      "leaf": "up_proj",
+      "M": 17,
+      "config": [
+        128,
+        1,
+        8,
+        128,
+        1
+      ],
+      "bit_equal": true,
+      "finite": true,
+      "relative_l2": 0.0
+    },
+    {
+      "layer": 31,
+      "leaf": "up_proj",
+      "M": 80,
+      "config": [
+        128,
+        1,
+        8,
+        128,
+        1
+      ],
+      "bit_equal": true,
+      "finite": true,
+      "relative_l2": 0.0
+    },
+    {
+      "layer": 31,
+      "leaf": "up_proj",
+      "M": 513,
+      "config": [
+        128,
+        1,
+        8,
+        128,
+        1
+      ],
+      "bit_equal": true,
+      "finite": true,
+      "relative_l2": 0.0
+    },
+    {
+      "layer": 31,
+      "leaf": "up_proj",
+      "M": 2048,
+      "config": [
+        128,
+        1,
+        8,
+        128,
+        1
+      ],
+      "bit_equal": true,
+      "finite": true,
+      "relative_l2": 0.0
+    },
+    {
+      "layer": 31,
+      "leaf": "up_proj",
+      "M": 8192,
+      "config": [
+        128,
+        1,
+        8,
+        128,
+        1
+      ],
+      "bit_equal": true,
+      "finite": true,
+      "relative_l2": 0.0
+    },
+    {
+      "layer": 31,
+      "leaf": "up_proj",
+      "M": 8321,
+      "config": [
+        128,
+        1,
+        8,
+        128,
+        1
+      ],
+      "bit_equal": true,
+      "finite": true,
+      "relative_l2": 0.0
+    }
+  ],
+  "irregular_table_checks": [
+    {
+      "matrix": "k_proj",
+      "config": [
+        128,
+        1,
+        8,
+        128,
+        1
+      ],
+      "all_output_bits_equal": true
+    },
+    {
+      "matrix": "o_proj",
+      "config": [
+        128,
+        1,
+        8,
+        128,
+        1
+      ],
+      "all_output_bits_equal": true
+    },
+    {
+      "matrix": "up_proj",
+      "config": [
+        128,
+        1,
+        8,
+        128,
+        1
+      ],
+      "all_output_bits_equal": true
+    }
+  ]
+}
