@@ -74,11 +74,11 @@ For a 15,360/1,024 or 1,024/15,360 load, add `--context-limit 16384` and use the
 | Table | Protocol |
 |---|---|
 | 2(b) | Six fixed trajectories, four arms and five paired trials per configuration. Time ratios use medians on common successful rounds. The separate Attn+KV profile samples the first, middle and last 32 steps. |
-| 3 | Three repetitions for routing runtime. Routing metrics exclude refresh steps for DCQ. Quest includes all steps. |
+| 3 | Five timing trials per routing configuration. Routing metrics exclude refresh steps for DCQ. Quest includes all steps. |
 | 4 | 1,024 input tokens, 48 output tokens, five attempts per configuration. Retrieval uses 128 prompts. Attn+KV covers all 47 steps. Some paired and batch trials used a shared GPU. OOM has no speedup against the failed baseline. |
-| 7(a) | Original CUDA-event timer with prefill ending before first-token selection. The reported timing protocol uses 16 RULER prompts and 16 CrisisFACTS event days. Use total input plus output tokens for throughput. |
-| 7(b) | One fixed 1,024/1,024 request per configuration, using the optimized Llama path. The reported wall interval includes cache creation. The current CLI starts its wall timer after cache construction. |
-| 8 | Separate resident/offload comparison on six event days per model with three repetitions. |
+| 7(a) | Five timing trials per configuration. The original CUDA-event timer ends prefill before first-token selection. The reported timing protocol uses 16 RULER prompts and 16 CrisisFACTS event days. Use total input plus output tokens for throughput. |
+| 7(b) | Five timing trials per configuration on the optimized Llama path. Each trial uses one fixed request with 1,024 input and 1,024 output tokens. The reported wall interval includes cache creation. The current CLI starts its wall timer after cache construction. |
+| 8 | The resident and offload configurations each use six event days per model and five timing trials. |
 | 9 | Qwen uses 16 RULER prompts and 16 CrisisFACTS event days in the reported evaluation. |
 
 A decode-step speedup measures the time per incremental forward pass. The full-request speedup also includes prefill. In the 13B batch-32 row of Table 4 in the paper, the respective ratios are 3.64× and 1.05×.

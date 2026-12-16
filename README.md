@@ -90,7 +90,7 @@ One NVIDIA A800 80 GB GPU, batch size 1, 1,024 input tokens and 1,024 fixed outp
 | SINQ | 61.28 | 16.71 | 0.35× | 78.01 | 13.13 | 0.37× |
 | **DCQ-SA** | **13.81** | **74.17** | **1.57×** | **17.90** | **57.20** | **1.60×** |
 
-Table 7(b) reports one timed request per configuration. Throughput counts output tokens. Shorter generations leave less time to recover the cost of prefill. On LongBench, total throughput on Llama-2-13B fell from 727.57 to 712.13 tokens/s despite faster decoding.
+For Table 7(b), we timed the same fixed-length request five times per configuration. Throughput counts output tokens. Shorter generations leave less time to recover the cost of prefill. On LongBench, total throughput on Llama-2-13B fell from 727.57 to 712.13 tokens/s despite faster decoding.
 
 ## Installation
 
