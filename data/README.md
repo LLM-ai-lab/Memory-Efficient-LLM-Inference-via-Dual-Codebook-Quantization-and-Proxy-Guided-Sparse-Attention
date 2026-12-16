@@ -2,7 +2,7 @@
 
 Run the examples from the repository root after installing the [Llama environment](../README.md#installation). Keep downloaded [datasets](../datasets.txt) in `data/local/`. Use the [W4 packages](../model/README.md) for DCQ inference and a separate local FP16 checkpoint for the baseline.
 
-[Model fingerprints](checkpoint_reference.json) · [Calibration settings](calibration_reference.json) · [Evaluation commands](../docs/reproduction.md) · [Paper tables](../results/README.md)
+[Model fingerprints](checkpoint_reference.json) · [Calibration settings](calibration_reference.json) · [Evaluation commands](../docs/reproduction.md)
 
 A generation manifest is a UTF-8 JSONL file. Each row has a unique `id`, `dataset`, `subset`, `prompt` or `token_ids`, `references` and `max_new_tokens`. RULER adds `ruler_task`. LongBench classification tasks use `all_classes`. An optional `input_hash` is SHA-256 over the effective token IDs encoded as little-endian signed 64-bit integers. Use `--expect-count` during preparation to reject a count mismatch before writing.
 

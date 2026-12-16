@@ -65,8 +65,6 @@ Built with Meta Llama 3 · [模型声明](model/Notice) · [权重解压与推�
 
 论文表 7(b) 对每种配置各计时一次。吞吐量仅统计输出 token。生成较短时，解码节省的时间可能不足以抵消额外的预填充耗时。在 LongBench 上，Llama-2-13B 的解码速度提高，包含输入和输出的总吞吐量从 727.57 降至 712.13 tokens/s。
 
-[计时数据](results/table7b.csv) · [组件消融](results/table2b.csv) · [批量推理](results/table4.csv) · [全部结果](results/README.md)
-
 ## 安装与推理
 
 两款 Llama 的实验使用单张 NVIDIA A800 80 GB PCIe、Python 3.10、PyTorch 2.4.1、CUDA 12.1、Transformers 4.51.0 和 FlashAttention 2.6.3。首次运行会编译 CUDA 扩展。请在仓库根目录按模型选择 [Llama 环境](README.md#installation)或 [Qwen 独立环境](model/README.md#qwen35-4b-inference)。
@@ -98,11 +96,11 @@ CUDA_VISIBLE_DEVICES=0 dcqsa-generate \
 
 批量为 1 且使用 DCQ W4 权重时，运行时自动启用对应内核。8B 使用 GQA 融合写入和 SiLU/Down 投影。13B 使用分组 W4 投影与 40 头融合写入。多 token 预填充沿用原路径。每个引擎串行处理请求。
 
-在 A800 上，每种配置计时一轮，输入和固定输出各 1024 token。DCQ-SA 的端到端耗时在 8B 和 13B 上分别为 13.81 和 17.90 秒，相对 GPTQ-Marlin 分别加速约 1.50× 和 1.46×。[实测表和统计口径](docs/reproduction.zh-CN.md)
+在 A800 上，每种配置计时一轮，输入和固定输出各 1024 token。DCQ-SA 的端到端耗时在 8B 和 13B 上分别为 13.81 和 17.90 秒，相对 GPTQ-Marlin 分别加速约 1.50× 和 1.46×。[计时规则](docs/reproduction.zh-CN.md#计时规则)
 
-## 论文表格
+## 实验复现
 
-[论文结果索引](results/README.md)提供主表及附录的 CSV，数值按论文显示精度保留。[复现说明](docs/reproduction.zh-CN.md)列出各基准样本规模、实验环境、计时规则和运行所需的数据。
+[复现说明](docs/reproduction.zh-CN.md)列出各基准样本规模、实验环境、计时规则和运行所需的数据。
 
 ## 引用与使用条款
 

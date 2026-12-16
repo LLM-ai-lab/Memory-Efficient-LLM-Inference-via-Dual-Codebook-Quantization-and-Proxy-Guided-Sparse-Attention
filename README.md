@@ -92,8 +92,6 @@ One NVIDIA A800 80 GB GPU, batch size 1, 1,024 input tokens and 1,024 fixed outp
 
 Table 7(b) reports one timed request per configuration. Throughput counts output tokens. Shorter generations leave less time to recover the cost of prefill. On LongBench, total throughput on Llama-2-13B fell from 727.57 to 712.13 tokens/s despite faster decoding.
 
-[Fixed-length results](results/table7b.csv) · [Component ablations](results/table2b.csv) · [Batch scaling](results/table4.csv) · [Paper tables](results/README.md)
-
 ## Installation
 
 For Qwen3.5-4B, follow the [separate Qwen setup](model/README.md#qwen35-4b-inference).
@@ -163,12 +161,12 @@ CUDA_VISIBLE_DEVICES=0 dcqsa-eval --dataset ruler --arm D --model-name llama3_8b
 
 Arm D automatically selects the model-specific single-token kernels for the Llama W4 exports at batch size 1. Llama-3-8B fuses grouped-query RoPE, KV and proxy writes, and the SiLU/down-projection path. Llama-2-13B combines grouped W4 projections with its 40-head cache writer. Multi-token prefill uses the original path. Use one serial request per engine.
 
-Against GPTQ-Marlin, the fixed-length speedups in [Table 7(b)](results/table7b.csv) are approximately 1.50× on Llama-3-8B and 1.46× on Llama-2-13B.
+Against GPTQ-Marlin, the fixed-length speedups in Table 7(b) of the paper are approximately 1.50× on Llama-3-8B and 1.46× on Llama-2-13B.
 
 <details>
 <summary>Page budget and routing measurements</summary>
 
-A page contains 16 tokens. With `P` valid pages the default budget is `ceil(P^(2/3))`. DCQ-SA keeps FP16 copies of the first four tokens and the 60 most recent tokens. On Llama-3-8B with 7,168 input and 1,024 output tokens, the full request took 32.95 s with sparse routing and 32.81 s with dense INT8 KV. At 15,360 input tokens, the corresponding times were 33.91 s and 40.25 s. [Table 2(b)](results/table2b.csv)
+A page contains 16 tokens. With `P` valid pages the default budget is `ceil(P^(2/3))`. DCQ-SA keeps FP16 copies of the first four tokens and the 60 most recent tokens. Table 2(b) reports full request times for Llama-3-8B. With 7,168 input and 1,024 output tokens, the request took 32.95 s with sparse routing and 32.81 s with dense INT8 KV. At 15,360 input tokens, the corresponding times were 33.91 s and 40.25 s.
 
 </details>
 
@@ -176,7 +174,7 @@ A page contains 16 tokens. With `P` valid pages the default budget is `ceil(P^(2
 
 Run the CPU smoke tests from the repository root with `python -m unittest discover -s tests -v`.
 
-[Method](docs/methods.md) · [Dataset downloads](datasets.txt) · [Data preparation](data/README.md) · [Reproduction](docs/reproduction.md) · [Results](results/README.md)
+[Method](docs/methods.md) · [Dataset downloads](datasets.txt) · [Data preparation](data/README.md) · [Reproduction](docs/reproduction.md)
 
 <details>
 <summary>Repository layout</summary>
@@ -187,7 +185,6 @@ data/        Dataset preparation instructions, sample IDs and hashes
 docs/        Method and reproduction notes in English and Chinese
 figs/        Architecture diagram (Figure 1)
 model/       Archive names, environments and inference commands
-results/     Machine-readable tables transcribed from the paper
 scripts/     RULER preparation and timing summary utilities
 ```
 

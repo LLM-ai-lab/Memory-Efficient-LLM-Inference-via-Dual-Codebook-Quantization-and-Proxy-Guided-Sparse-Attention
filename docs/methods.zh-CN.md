@@ -745,7 +745,7 @@ Llama-3-8B Instruct 和 Llama-2-13B base 的评测上下文上限分别为 8,192
 
 Qwen3.5-4B 的文本解码器有 24 层 Gated DeltaNet 和 8 层全局注意力。双码本 W4 用于两类层的线性投影。只有全局注意力层使用 INT8 KV 存储和 INT4 代理路由。Qwen 对页分数直接进行稳定降序排序。DeltaNet 的循环状态保留原精度。
 
-[评测说明](reproduction.zh-CN.md)列出公开入口、任务口径和计时边界。[论文表格](../results/README.md)中分别列出任务质量、分阶段延迟和端到端性能。
+[评测说明](reproduction.zh-CN.md)列出公开入口、任务口径和计时边界。
 
 ## 附录：步骤与代码对应
 

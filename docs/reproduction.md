@@ -1,10 +1,10 @@
 # DCQ-SA evaluation guide
 
-[中文](reproduction.zh-CN.md) · [Data preparation](../data/README.md) · [Paper tables](../results/README.md) · [Weight packages](../model/README.md)
+[中文](reproduction.zh-CN.md) · [Data preparation](../data/README.md) · [Weight packages](../model/README.md)
 
 ## Scope
 
-The Llama commands support local W4 calibration, generation, quality evaluation on four generation benchmarks, and paired timing for arms A–D. The [Qwen environment](../model/README.md#qwen35-4b-inference) supports single-request text generation for arms B and D. The paper tables also cover multiple-choice and perplexity scoring, third-party baselines, operator profiling and CPU offloading. This release provides table values for those experiments without the separate experiment runners.
+The Llama commands support local W4 calibration, generation, quality evaluation on four generation benchmarks, and paired timing for arms A–D. The [Qwen environment](../model/README.md#qwen35-4b-inference) supports single-request text generation for arms B and D. The paper also reports multiple-choice and perplexity scores, third-party baselines, operator profiles and CPU offloading measurements. The separate scripts for these experiments are outside the scope of this release.
 
 ## Environment and models
 
@@ -81,4 +81,4 @@ For a 15,360/1,024 or 1,024/15,360 load, add `--context-limit 16384` and use the
 | 8 | Separate resident/offload comparison on six event days per model with three repetitions. |
 | 9 | Qwen uses 16 RULER prompts and 16 CrisisFACTS event days in the reported evaluation. |
 
-A decode-step speedup measures the time per incremental forward pass. The full-request speedup also includes prefill. In the 13B batch-32 row of [Table 4](../results/table4.csv) the respective ratios are 3.64× and 1.05×.
+A decode-step speedup measures the time per incremental forward pass. The full-request speedup also includes prefill. In the 13B batch-32 row of Table 4 in the paper, the respective ratios are 3.64× and 1.05×.

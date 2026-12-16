@@ -745,7 +745,7 @@ Llama-3-8B Instruct and Llama-2-13B base use benchmark context limits of 8,192 a
 
 The Qwen3.5-4B text decoder has 24 Gated DeltaNet layers and eight global attention layers. DCQ W4 covers linear projections in both types of layers. Only the global attention layers use INT8 KV storage and INT4 proxies. The Qwen implementation uses a stable descending sort on page scores and preserves the recurrent state precision in DeltaNet.
 
-The [evaluation guide](reproduction.md) lists supported commands, benchmark protocols and timing boundaries. The [paper tables](../results/README.md) separate task quality, stage latency and end-to-end performance.
+The [evaluation guide](reproduction.md) lists supported commands, benchmark protocols and timing boundaries.
 
 ## Appendix: implementation map
 

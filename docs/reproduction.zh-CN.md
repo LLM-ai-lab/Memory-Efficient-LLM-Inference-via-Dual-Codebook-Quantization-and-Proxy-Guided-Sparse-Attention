@@ -1,10 +1,10 @@
 # DCQ-SA 评测与复现
 
-[English](reproduction.md) · [数据准备](../data/README.md) · [论文表格](../results/README.md) · [模型说明](../model/README.zh-CN.md)
+[English](reproduction.md) · [数据准备](../data/README.md) · [模型说明](../model/README.zh-CN.md)
 
 ## 运行范围
 
-两款 Llama 支持本地校准、W4 导出、文本生成、四项生成任务的质量评测，以及 A–D 四种配置的配对计时。Qwen3.5-4B 的文本推理支持 B、D 两种配置。选择题和困惑度评测、外部基线、独立算子剖析、CPU 卸载等实验提供论文汇总表，独立实验程序未随包发布。
+两款 Llama 支持本地校准、W4 导出、文本生成、四项生成任务的质量评测，以及 A–D 四种配置的配对计时。Qwen3.5-4B 的文本推理支持 B、D 两种配置。选择题和困惑度评测、外部基线对比、算子性能分析及 CPU 卸载实验的结果见论文。仓库未包含这些实验的独立脚本。
 
 实验使用单张 NVIDIA A800 80 GB、PyTorch 2.4.1、CUDA 12.1 和 FlashAttention 2.6.3。两款 Llama 使用 Transformers 4.51.0。Qwen 的独立环境使用 Transformers 5.3.0、Triton 3.3.1 和 FLA 0.3.2，只有 8 层全局注意力使用稀疏 KV 路径，另外 24 层保持原有的 Gated DeltaNet 循环状态。
 
