@@ -77,7 +77,7 @@ For a 15,360/1,024 or 1,024/15,360 load, add `--context-limit 16384` and use the
 | 3 | Five timing trials per routing configuration. Routing metrics exclude refresh steps for DCQ. Quest includes all steps. |
 | 4 | 1,024 input tokens, 48 output tokens, five attempts per configuration. Retrieval uses 128 prompts. Attn+KV covers all 47 steps. Some paired and batch trials used a shared GPU. OOM has no speedup against the failed baseline. |
 | 7(a) | Five timing trials per configuration. The original CUDA-event timer ends prefill before first-token selection. The reported timing protocol uses 16 RULER prompts and 16 CrisisFACTS event days. Use total input plus output tokens for throughput. |
-| 7(b) | Five timing trials per configuration on the optimized Llama path. Each trial uses one fixed request with 1,024 input and 1,024 output tokens. The reported wall interval includes cache creation. The current CLI starts its wall timer after cache construction. |
+| 7(b) | Five timing trials per configuration. Each trial uses one fixed request with 1,024 input and 1,024 output tokens. The reported wall interval includes cache creation. The current CLI starts its wall timer after cache construction. |
 | 8 | The resident and offload configurations each use six event days per model and five timing trials. |
 | 9 | We evaluate Qwen3.5-4B on subsets of RULER and CrisisFACTS. |
 
