@@ -8,8 +8,8 @@ import json
 from pathlib import Path
 
 from ..cli import model_args
-from ..runtime import Engine
-from .protocol import token_hash, write_json
+from ..runtime import Engine, TIMING_PROTOCOL
+from .protocol import timing_metrics, token_hash, write_json
 
 
 ORDERS = ("ABCD", "BCDA", "CDAB", "DABC", "DCBA")
@@ -72,7 +72,7 @@ def main():
     def local_id(path):
         return hashlib.sha256(str(path.resolve()).encode("utf-8")).hexdigest() if path else None
 
-    report = dict(case=case.get("id", args.case), model=args.model_name,
+    report = dict(timing_protocol=TIMING_PROTOCOL, case=case.get("id", args.case), model=args.model_name,
                   input_tokens=len(ids[0]), output_tokens=case["output"], batch=len(ids), input_hash=digest,
                   continuation_hash=reference_hash, gpu=device.name, gpu_bytes=device.total_memory,
                   torch=torch.__version__, cuda=torch.version.cuda, transformers=transformers.__version__,
@@ -92,8 +92,9 @@ def main():
                                 fixed_length=True, cache_output_tokens=case["output"])
                 result = asdict(engine.generate(ids, case["output"], reference_ids=reference, fixed_length=True))
                 result["generated_hash"] = token_hash([token for output in result.pop("output_ids") for token in output])
-                row.update(result, status="ok", output_tok_s=(len(ids) * case["output"]) / result["wall_s"],
-                           step_ms=result["decode_ms"] / result["decode_steps"] if result["decode_steps"] else None)
+                metrics = timing_metrics(len(ids) * len(ids[0]), len(ids) * case["output"],
+                                         result["wall_s"], result["decode_ms"], result["decode_steps"])
+                row.update(result, status="ok", **metrics)
             except torch.cuda.OutOfMemoryError as error:
                 row.update(status="oom", error=str(error))
             finally:

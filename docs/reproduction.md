@@ -69,15 +69,21 @@ CUDA_VISIBLE_DEVICES=0 dcqsa-bench --model-name llama3_8b \
 python scripts/summarize_timing.py runs/paired.json
 ```
 
-For a 15,360/1,024 or 1,024/15,360 load, add `--context-limit 16384` and use the matching 8B dynamic RoPE configuration on both paths. The timer records CUDA events and synchronized wall time. Loading, warmup and cache allocation precede timing. Prefill includes the first token selection. A request with 1,024 output tokens has 1,023 decode steps. Use `--legacy-decode` to select the earlier Llama decode kernels. This switch leaves the timer boundaries unchanged.
+For a 15,360/1,024 or 1,024/15,360 load, add `--context-limit 16384` and use the matching 8B dynamic RoPE configuration on both paths. The `--legacy-decode` option changes only the decode kernels.
+
+All generation experiments use the same timing window. The wall timer starts immediately before KV cache creation and stops after GPU synchronization following the last output token. Each request or static batch uses a fresh cache. Model loading, input preparation and warmup precede timing.
+
+CUDA events measure prefill and decoding separately. Prefill starts before cache creation and ends after the first output token is selected. Each subsequent token requires one decoding step across the entire batch. Mean step latency (`step_ms`) equals cumulative decoding time divided by the actual number of decoding steps.
+
+Both throughput metrics use the full elapsed wall time (`wall_s`). Total throughput (`total_tok_s`) counts input and output tokens. Output throughput (`output_tok_s`) counts only generated tokens. For a batch, sum token counts across all requests. Each `dcqsa-eval` invocation processes one manifest. Use a separate output file for each trial. Reports record the timing boundaries under `timing_protocol`.
 
 | Table | Protocol |
 |---|---|
 | 2(b) | Six fixed trajectories, four arms and five paired trials per configuration. Time ratios use medians on common successful rounds. The separate Attn+KV profile samples the first, middle and last 32 steps. |
 | 3 | Five timing trials per routing configuration. Routing metrics exclude refresh steps for DCQ. Quest includes all steps. |
 | 4 | 1,024 input tokens, 48 output tokens, five attempts per configuration. Retrieval uses 128 prompts. Attn+KV covers all 47 steps. Some paired and batch trials used a shared GPU. OOM has no speedup against the failed baseline. |
-| 7(a) | Five timing trials per configuration. The original CUDA-event timer ends prefill before first-token selection. The reported timing protocol uses 16 RULER prompts and 16 CrisisFACTS event days. Use total input plus output tokens for throughput. |
-| 7(b) | Five timing trials per configuration. Each trial uses one fixed request with 1,024 input and 1,024 output tokens. The reported wall interval includes cache creation. The current CLI starts its wall timer after cache construction. |
+| 7(a) | Five timing trials per configuration. Throughput counts input and output tokens. The timing subsets contain 16 RULER prompts and 16 CrisisFACTS event days. |
+| 7(b) | Five timing trials per configuration. Each request uses 1,024 input tokens and 1,024 output tokens, with 1,023 decoding steps. Throughput counts only output tokens. |
 | 8 | The resident and offload configurations each use six event days per model and five timing trials. |
 | 9 | We evaluate Qwen3.5-4B on subsets of RULER and CrisisFACTS. |
 

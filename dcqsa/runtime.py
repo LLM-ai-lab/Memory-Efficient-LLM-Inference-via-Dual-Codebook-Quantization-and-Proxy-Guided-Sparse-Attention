@@ -10,6 +10,12 @@ METHODS = {"A": "FP16 + FA", "B": "DCQ-W4", "C": "W4 + dense INT8 KV", "D": "DCQ
 ROUTE_NAMES = {"C": "w4_int8_dense", "D": "dcq_sa"}
 ABLATIONS = {"fp16_k4": "FP16 KV / INT4 routing", "int8_k8": "INT8 KV / INT8 routing"}
 ALL_METHODS = METHODS | ABLATIONS
+TIMING_PROTOCOL = {
+    "wall_start": "before_kv_cache_creation",
+    "wall_end": "after_final_token_gpu_synchronization",
+    "prefill_end": "after_first_token_selection",
+    "decode_steps": "output_tokens_per_sequence_minus_one",
+}
 
 
 @dataclass
@@ -123,8 +129,16 @@ class Engine:
                 raise ValueError("Reference trajectory length must equal the output token count")
 
         with torch.inference_mode():
-            cache = self._cache(ids.shape[1] + capacity)
-            return self._generate(ids, max_new_tokens, cache, reference, fixed_length, tuple(stop_sequence))
+            try:
+                return self._generate(ids, max_new_tokens, ids.shape[1] + capacity, reference,
+                                      fixed_length, tuple(stop_sequence))
+            finally:
+                # The routed forward methods capture this request's cache. Release
+                # it even on failure so warmup cannot supply the next allocation.
+                if self._routed_cache is not None:
+                    for layer, original in zip(self.model.model.layers, self._originals):
+                        layer.self_attn.forward = original
+                    self._routed_cache = None
 
     def _cache(self, capacity):
         from transformers.cache_utils import DynamicCache
@@ -135,25 +149,21 @@ class Engine:
         from .attention.llama import bind_cache
 
         capacity = ((capacity + PAGE - 1) // PAGE) * PAGE
-        if self._routed_cache is None or self._routed_cache.capacity != capacity:
-            for layer, original in zip(self.model.model.layers, self._originals):
-                layer.self_attn.forward = original
-            self._routed_cache = None
-            if self.arm in ABLATIONS:
-                from .attention.precision.cache import AblationCache
+        if self.arm in ABLATIONS:
+            from .attention.precision.cache import AblationCache
 
-                self._routed_cache = AblationCache(self.model.config, capacity, self.arm)
-            else:
-                self._routed_cache = ReviewCache(self.model.config, capacity, ROUTES[ROUTE_NAMES[self.arm]], self.batch_size)
-            # The fused 13B writer produces INT4 proxies for arm D. Arm C
-            # uses its grouped weights with the original dense INT8 cache.
-            writer_model = self.fast_decode
-            if writer_model == "llama2_13b" and self.arm != "D":
-                writer_model = None
-            bind_cache(self.model, self._routed_cache, writer_model)
+            self._routed_cache = AblationCache(self.model.config, capacity, self.arm)
+        else:
+            self._routed_cache = ReviewCache(self.model.config, capacity, ROUTES[ROUTE_NAMES[self.arm]], self.batch_size)
+        # The fused 13B writer produces INT4 proxies for arm D. Arm C
+        # uses its grouped weights with the original dense INT8 cache.
+        writer_model = self.fast_decode
+        if writer_model == "llama2_13b" and self.arm != "D":
+            writer_model = None
+        bind_cache(self.model, self._routed_cache, writer_model)
         return self._routed_cache
 
-    def _generate(self, ids, count, cache, reference, fixed_length, stop_sequence):
+    def _generate(self, ids, count, capacity, reference, fixed_length, stop_sequence):
         import torch
 
         length = ids.shape[1]
@@ -163,6 +173,8 @@ class Engine:
         torch.cuda.reset_peak_memory_stats()
         wall_start = time.perf_counter()
         start.record()
+        # Both timers include creation of a fresh KV cache for this request.
+        cache = self._cache(capacity)
         if cache is self._routed_cache:
             cache.reset()
         output = self.model(ids, past_key_values=cache, cache_position=positions[:length], use_cache=True, logits_to_keep=1)

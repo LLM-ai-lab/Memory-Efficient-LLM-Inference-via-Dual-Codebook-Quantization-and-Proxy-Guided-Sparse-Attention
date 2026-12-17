@@ -89,12 +89,23 @@ def summarize(rows, dataset=None):
     return overall, subtasks
 
 
+def timing_metrics(input_tokens, output_tokens, wall_s, decode_ms, decode_steps):
+    """Token counts include all sequences. One decode step processes the whole batch."""
+    return dict(total_tok_s=(input_tokens + output_tokens) / wall_s,
+                output_tok_s=output_tokens / wall_s,
+                step_ms=decode_ms / decode_steps if decode_steps else None)
+
+
 def group_summary(rows):
     total_time = sum(row["wall_s"] for row in rows)
+    metrics = timing_metrics(sum(row["input_tokens"] for row in rows),
+                             sum(row["output_tokens"] for row in rows), total_time,
+                             sum(row["decode_ms"] for row in rows),
+                             sum(row["decode_steps"] for row in rows))
     return dict(n=len(rows), score_pct=100 * mean(row["score"] for row in rows),
                 n_truncated=sum(row["truncated_tokens"] > 0 for row in rows),
                 n_empty=sum(not row["prediction"].strip() for row in rows), wall_s=total_time,
-                output_tok_s=sum(row["output_tokens"] for row in rows) / total_time,
+                **metrics,
                 peak_allocated_gib=max(row["peak_allocated_gib"] for row in rows),
                 kv_mean_mib=mean(sum(row["kv_bytes"].values()) for row in rows) / 2**20,
                 selected_page_fraction=mean(row["selected_page_fraction"] for row in rows))

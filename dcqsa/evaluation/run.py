@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 
 from ..cli import model_args
-from ..runtime import ALL_METHODS, Engine
+from ..runtime import ALL_METHODS, Engine, TIMING_PROTOCOL
 from .protocol import DATASETS, prompt_ids, read_jsonl, score, summarize, token_hash, write_json
 
 
@@ -43,7 +43,7 @@ def main():
     def local_id(path):
         return hashlib.sha256(str(path.resolve()).encode("utf-8")).hexdigest() if path else None
 
-    metadata = dict(model=args.model_name, arm=args.arm, dataset=args.dataset, limit=args.limit,
+    metadata = dict(timing_protocol=TIMING_PROTOCOL, model=args.model_name, arm=args.arm, dataset=args.dataset, limit=args.limit,
                     manifest_sha256=hashlib.sha256(args.manifest.read_bytes()).hexdigest(),
                     checkpoint_id=local_id(args.model), legacy_decode=args.legacy_decode,
                     export_id=local_id(args.export), gsm8k_stop_on_question=args.gsm8k_stop_on_question,
