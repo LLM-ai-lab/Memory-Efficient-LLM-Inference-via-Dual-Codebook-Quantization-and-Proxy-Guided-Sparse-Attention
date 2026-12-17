@@ -38,10 +38,12 @@ Use `03-Evaluation/2023/01-mergeAnnotations/final-annotated-facts-results.json` 
 
 ```bash
 dcqsa-prepare crisisfacts --source data/local/final-annotated-facts-results.json \
-  --expect-count 111 --output data/local/crisisfacts111.jsonl
+  --output data/local/crisisfacts.jsonl
 ```
 
-The input fingerprints for [8B](manifests/crisisfacts_llama3_8b_parity.csv) and [13B](manifests/crisisfacts_llama2_13b_parity.csv) cover 54 event days in 2022 and 57 in 2023. Use the matching CSV with `dcqsa-eval --parity-csv`. These two files contain hashes and lengths, without source reports or generated summaries.
+The command writes all eligible event days in your source file. To check the count before writing, add `--expect-count N` and replace `N` with the number of event days you expect after filtering. This option checks the count without changing the selection.
+
+The input fingerprints for [8B](manifests/crisisfacts_llama3_8b_parity.csv) and [13B](manifests/crisisfacts_llama2_13b_parity.csv) cover the 2022 and 2023 collections. Use `dcqsa-eval --parity-csv` with the matching CSV if it covers all event days in your manifest. These two files contain hashes and lengths, without source reports or generated summaries.
 
 ## GSM8K
 

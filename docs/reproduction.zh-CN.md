@@ -27,13 +27,14 @@
 | MMLU | 12,042 | GSM8K | 1,319 |
 | OpenBookQA | 500 | LongBench | 4,250 |
 | PIQA | 1,838 | RULER | 800 条提示 |
-| WinoGrande | 1,267 | CrisisFACTS | 111 个事件日 |
+| WinoGrande | 1,267 | CrisisFACTS | [符合筛选条件的事件日](../data/README.md#crisisfacts) |
 
 [数据指南](../data/README.md)列出公开的样本 ID 和输入哈希。RULER 与 LongBench 的命令按论文规模构建新样本。原始 800 条 RULER 输入哈希、4,250 条 LongBench ID 以及固定续写轨迹未包含在仓库中。跨方法比较时应复用同一份输入清单。不同内核和配置使用独立的输出文件。
 
 - 表 2(a) 和表 6 在相同的 RULER 集合上评测。每个窗口的四种任务各 100 条。表 2(a) 的配置依次是 `B`、`fp16_k4`、`int8_k8` 和 `D`。
 - LongBench 取 21 个任务的等权平均。核对 `overall.all_21_tasks` 后读取 `overall.macro_score_pct`。按样本数加权的结果单列为 `overall.sample_mean_score_pct`。
 - GSM8K 采用贪心生成，遇到 EOS 或生成 256 个 token 时停止，按最终答案精确匹配评分。可用 `--gsm8k-stop-on-question` 额外启用下一题停止条件。
+- 准备 CrisisFACTS 数据时，可选用 `--expect-count N` 校验记录数。请将 `N` 替换为自己预计筛选后保留的事件日数量。该选项只校验条数。若要核对 Llama-2-13B 的原始输入哈希，请确认 CSV 覆盖所有选用的事件日，再在评测命令中加入 `--parity-csv data/manifests/crisisfacts_llama2_13b_parity.csv`。
 - CrisisFACTS 遇到 EOS 或生成 96 个 token 时停止。13B 输入上限为 4,000 个 token。ROUGE-L F1 对照拼接后的参考事实，Fact F1 对各条参考事实的 token F1 求平均。总体成绩包含空输出。配对成绩按事件日 ID 连接两种方法，只统计双方输出均非空的记录。
 
 [评测命令与示例](reproduction.md#task-quality)
@@ -50,6 +51,6 @@
 | 7(a) | 每种配置重复计时 5 次。原计时器在首词选取之前结束预填充计时，吞吐量计入输入和输出。论文对应的 RULER 和 CrisisFACTS 计时样本分别为 16 条提示和 16 个事件日。 |
 | 7(b) | 优化解码路径下每种配置重复计时 5 次。每次测量一个定长请求，输入和输出各 1,024 个 token。论文的墙钟包含缓存创建，当前命令在建缓存后开始计时。 |
 | 8 | 每个模型使用 6 个事件日，GPU 常驻和 CPU 卸载两种配置各重复计时 5 次。 |
-| 9 | Qwen 的 RULER 和 CrisisFACTS 评测分别使用 16 条提示和 16 个事件日。 |
+| 9 | Qwen3.5-4B 在 RULER 和 CrisisFACTS 的子集上进行评测。 |
 
 表 4 中 13B 在 batch 32 下的解码单步加速为 3.64×，含预填充的整批加速为 1.05×。对比时应使用同一计时范围和相同的有效轮次。[计时命令](reproduction.md#fixed-trajectory-timing)

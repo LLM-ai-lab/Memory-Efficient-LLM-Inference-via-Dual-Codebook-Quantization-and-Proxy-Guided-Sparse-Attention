@@ -35,7 +35,7 @@ The paper uses batch size 1 except for the static batches in Table 4. For Tables
 | MMLU | 12,042 | GSM8K | 1,319 |
 | OpenBookQA | 500 | LongBench | 4,250 |
 | PIQA | 1,838 | RULER | 800 prompts |
-| WinoGrande | 1,267 | CrisisFACTS | 111 event days |
+| WinoGrande | 1,267 | CrisisFACTS | [Eligible event days](../data/README.md#crisisfacts) |
 
 The counts describe the paper. The [data guide](../data/README.md) identifies the input fingerprints included with this release. To compare methods, keep the same tokenizer, prompt formatting, IDs and order. Use a distinct output path for each configuration and backend. Completed evaluations are reused only if the metadata matches.
 
@@ -47,14 +47,14 @@ CUDA_VISIBLE_DEVICES=0 dcqsa-eval --model-name llama2_13b --arm D --legacy-decod
 
 CUDA_VISIBLE_DEVICES=0 dcqsa-eval --model-name llama2_13b --arm D --legacy-decode \
   --export model/llama2_13b_dcq --dataset crisisfacts \
-  --manifest data/local/crisisfacts111.jsonl \
-  --parity-csv data/manifests/crisisfacts_llama2_13b_parity.csv \
+  --manifest data/local/crisisfacts.jsonl \
   --output runs/crisisfacts_13b_d.json
 ```
 
 - Table 2(a) uses the Table 6 RULER sample. Run `--arm B`, `--arm fp16_k4`, `--arm int8_k8` and `--arm D` on the same manifest. Keep all eight task/window cells equally represented.
 - LongBench averages 21 task scores equally. Use `--dataset longbench` and the prepared JSONL file.
 - GSM8K uses greedy decoding and exact match at EOS or 256 tokens. Use `--dataset gsm8k`.
+- For CrisisFACTS, you can check your manifest size during data preparation with `--expect-count N`. Replace `N` with your expected number of eligible event days. To verify the original input hashes for Llama-2-13B, add `--parity-csv data/manifests/crisisfacts_llama2_13b_parity.csv` to the evaluation command if the CSV covers all selected IDs.
 - CrisisFACTS uses greedy decoding to EOS or 96 tokens. ROUGE-L F1 compares the prediction with the concatenated facts. Fact F1 averages token F1 over individual references. For the paired comparison, join FP16 and DCQ-SA predictions by event-day ID and keep pairs with both summaries nonempty. The overall score includes empty predictions.
 
 ## Fixed-trajectory timing
@@ -79,6 +79,6 @@ For a 15,360/1,024 or 1,024/15,360 load, add `--context-limit 16384` and use the
 | 7(a) | Five timing trials per configuration. The original CUDA-event timer ends prefill before first-token selection. The reported timing protocol uses 16 RULER prompts and 16 CrisisFACTS event days. Use total input plus output tokens for throughput. |
 | 7(b) | Five timing trials per configuration on the optimized Llama path. Each trial uses one fixed request with 1,024 input and 1,024 output tokens. The reported wall interval includes cache creation. The current CLI starts its wall timer after cache construction. |
 | 8 | The resident and offload configurations each use six event days per model and five timing trials. |
-| 9 | Qwen uses 16 RULER prompts and 16 CrisisFACTS event days in the reported evaluation. |
+| 9 | We evaluate Qwen3.5-4B on subsets of RULER and CrisisFACTS. |
 
 A decode-step speedup measures the time per incremental forward pass. The full-request speedup also includes prefill. In the 13B batch-32 row of Table 4 in the paper, the respective ratios are 3.64× and 1.05×.
