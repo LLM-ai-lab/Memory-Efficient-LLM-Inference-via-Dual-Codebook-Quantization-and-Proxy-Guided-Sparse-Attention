@@ -62,7 +62,7 @@ Built with Meta Llama 3 · [Model notices](model/Notice)
 </table>
 
 - **Weights.** Each archive contains a DCQ W4 export. Qwen3.5-4B uses the text decoder only. [Archive names and setup](model/README.md)
-- **Evaluation.** Context is the benchmark token limit. Avg. is mean accuracy on seven understanding tasks. LongBench averages 21 tasks. RULER uses 800 prompts per Llama model and 16 for Qwen. See Tables 5, 6 and 9.
+- **Evaluation.** Context is the benchmark token limit. Avg. is mean accuracy on seven understanding tasks. LongBench averages 21 tasks. Each Llama model uses 800 RULER prompts. We evaluate Qwen3.5-4B on subsets of RULER and CrisisFACTS. See Tables 5, 6 and 9.
 
 ## Main results
 

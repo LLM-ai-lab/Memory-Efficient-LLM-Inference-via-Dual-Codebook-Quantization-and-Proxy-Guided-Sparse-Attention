@@ -35,7 +35,7 @@ Built with Meta Llama 3 · [模型声明](model/Notice) · [权重解压与推�
 | **Llama-2-13B** | 4,096 | 6.57 | 59.66% | 22.17 | 93.66% | [下载](https://pan.baidu.com/s/1vFjIXYA5642R5YKKMLyAsQ?pwd=qim8) `qim8` |
 | **Qwen3.5-4B** | 8,192 | 4.07 | 78.60% | 38.79 | 100.00% | [下载](https://pan.baidu.com/s/1VGgv6o6gktCbbKBu_e0_1g?pwd=79j4) `79j4` |
 
-表中列出 DCQ W4 权重包的大小。评测长度以 token 为单位。平均准确率覆盖七项通用理解任务，LongBench 采用 21 个任务的宏平均分。Qwen3.5-4B 仅使用文本解码器，RULER 对每款 Llama 评测 800 条提示，对 Qwen 评测 16 条。详见论文表 5、表 6 和表 9。
+表中列出 DCQ W4 权重包的大小。评测长度以 token 为单位。平均准确率覆盖七项通用理解任务，LongBench 采用 21 个任务的宏平均分。每款 Llama 使用 800 条 RULER 提示。Qwen3.5-4B 仅使用文本解码器，在 RULER 和 CrisisFACTS 的子集上进行评测。详见论文表 5、表 6 和表 9。
 
 ## 主要结果
 
