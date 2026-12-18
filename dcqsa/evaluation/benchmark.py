@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 
 from ..cli import model_args
+from ..kv_metrics import KV_ACCOUNTING
 from ..runtime import Engine, TIMING_PROTOCOL
 from .protocol import timing_metrics, token_hash, write_json
 
@@ -72,7 +73,8 @@ def main():
     def local_id(path):
         return hashlib.sha256(str(path.resolve()).encode("utf-8")).hexdigest() if path else None
 
-    report = dict(timing_protocol=TIMING_PROTOCOL, case=case.get("id", args.case), model=args.model_name,
+    report = dict(timing_protocol=TIMING_PROTOCOL, kv_accounting=KV_ACCOUNTING,
+                  case=case.get("id", args.case), model=args.model_name,
                   input_tokens=len(ids[0]), output_tokens=case["output"], batch=len(ids), input_hash=digest,
                   continuation_hash=reference_hash, gpu=device.name, gpu_bytes=device.total_memory,
                   torch=torch.__version__, cuda=torch.version.cuda, transformers=transformers.__version__,

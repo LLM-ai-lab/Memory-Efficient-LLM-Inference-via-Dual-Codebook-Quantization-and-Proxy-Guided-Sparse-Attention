@@ -58,7 +58,7 @@ class TimingTests(unittest.TestCase):
         engine.model.return_value.logits.__getitem__.return_value.argmax.side_effect = select
         engine.model.model.layers = [SimpleNamespace(self_attn=SimpleNamespace(forward="original"))]
         engine._originals = ("original",)
-        engine._cache_metrics = lambda cache: ({}, 1.0)
+        engine._cache_metrics = lambda cache: ({}, {}, 1.0)
 
         def bind(model, cache, writer):
             model.model.layers[0].self_attn.forward = cache
@@ -110,7 +110,7 @@ class TimingTests(unittest.TestCase):
         self.assertEqual(metrics, dict(total_tok_s=8576, output_tok_s=384, step_ms=20))
 
     def test_unequal_output_lengths(self):
-        common = dict(score=1, prediction="a", truncated_tokens=0, kv_bytes={},
+        common = dict(score=1, prediction="a", truncated_tokens=0, kv_bytes={}, cache_allocated_bytes={},
                       peak_allocated_gib=1, selected_page_fraction=0.5)
         rows = [dict(common, input_tokens=8, output_tokens=2, wall_s=1, decode_steps=1, decode_ms=20),
                 dict(common, input_tokens=10, output_tokens=4, wall_s=2, decode_steps=3, decode_ms=120)]

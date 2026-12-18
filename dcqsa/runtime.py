@@ -1,8 +1,10 @@
 """DCQ-SA generation and paired timing on one CUDA device."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 import time
+
+from .kv_metrics import KV_ACCOUNTING, dense_metrics
 
 
 MODELS = {"llama3_8b": 8192, "llama2_13b": 4096}
@@ -30,6 +32,14 @@ class Generation:
     peak_reserved_gib: float
     kv_bytes: dict[str, int]
     selected_page_fraction: float
+    cache_allocated_bytes: dict[str, int]
+    kv_mib: float = field(init=False)
+    cache_allocated_mib: float = field(init=False)
+    kv_accounting: str = field(init=False, default=KV_ACCOUNTING)
+
+    def __post_init__(self):
+        self.kv_mib = sum(self.kv_bytes.values()) / 2**20
+        self.cache_allocated_mib = sum(self.cache_allocated_bytes.values()) / 2**20
 
 
 class Engine:
@@ -209,14 +219,14 @@ class Engine:
         reserved = torch.cuda.max_memory_reserved() / 2**30
         if not torch.isfinite(output.logits).all().item():
             raise FloatingPointError("Generation ended with non-finite logits")
-        kv, fraction = self._cache_metrics(cache)
+        kv, allocated, fraction = self._cache_metrics(cache)
         return Generation(torch.cat(tokens, dim=1).tolist(), stop, start.elapsed_time(first),
                           first.elapsed_time(end) if len(tokens) > 1 else 0.0, wall,
-                          len(tokens) - 1, peak, reserved, kv, fraction)
+                          len(tokens) - 1, peak, reserved, kv, fraction, allocated)
 
     def _cache_metrics(self, cache):
         if cache is self._routed_cache:
-            kv = cache.allocation()
             fractions = [row["selected"] / ((row["length"] + 15) // 16) for row in cache.stats]
-            return kv, sum(fractions) / len(fractions) if fractions else 1.0
-        return {"fp16_kv": sum(tensor.numel() * tensor.element_size() for layer in cache for tensor in layer)}, 1.0
+            return cache.logical(), cache.allocation(), sum(fractions) / len(fractions) if fractions else 1.0
+        logical, allocated = dense_metrics((t for layer in cache for t in layer), "fp16_kv")
+        return logical, allocated, 1.0

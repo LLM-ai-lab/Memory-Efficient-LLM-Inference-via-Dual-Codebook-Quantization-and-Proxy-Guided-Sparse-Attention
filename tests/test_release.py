@@ -53,7 +53,8 @@ class ReleaseTests(unittest.TestCase):
     def test_longbench_equal_task_weighting(self):
         common = dict(truncated_tokens=0, prediction="a", wall_s=1, input_tokens=2,
                       output_tokens=1, decode_steps=0, decode_ms=0,
-                      peak_allocated_gib=1, kv_bytes={"codes": 1024}, selected_page_fraction=0.5)
+                      peak_allocated_gib=1, kv_bytes={"codes": 1024}, cache_allocated_bytes={"codes": 2048},
+                      selected_page_fraction=0.5)
         rows = [dict(common, subset=task, score=value) for task, value in
                 [("qasper", 1), ("qasper", 1), ("trec", 0)]]
         overall, _ = protocol.summarize(rows, "longbench")

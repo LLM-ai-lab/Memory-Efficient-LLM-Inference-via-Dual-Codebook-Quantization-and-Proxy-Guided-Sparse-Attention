@@ -8,6 +8,7 @@ import torch
 from accelerate import init_empty_weights
 from transformers import AutoConfig, AutoTokenizer, __version__ as transformers_version
 
+from .kv_metrics import qwen_metrics
 from .runtime import Engine
 
 
@@ -110,22 +111,6 @@ class QwenEngine(Engine):
         return self._qwen.HybridCache(self.model.config, capacity, self._qwen.SparseWorkspace(capacity))
 
     def _cache_metrics(self, cache):
-        def nbytes(tensors):
-            return sum({t.untyped_storage().data_ptr(): t.untyped_storage().nbytes()
-                        for t in tensors if t is not None and t.numel()}.values())
-
-        recurrent = nbytes([*cache.conv_states, *cache.recurrent_states])
-        if self.arm == "B":
-            return {"bf16_kv": nbytes([*cache.key_cache, *cache.value_cache]), "deltanet_state": recurrent}, 1.0
-        layers = cache.routed.values()
-        buffers = {
-            "int8_kv": [layer.k8 for layer in layers] + [layer.v8 for layer in layers],
-            "scales": [layer.ks for layer in layers] + [layer.vs for layer in layers],
-            "int4_proxy": [layer.proxy for layer in layers],
-            "fp16_protected": [layer.hotk for layer in layers] + [layer.hotv for layer in layers],
-            "page_tables": [layer.pages for layer in layers],
-            "workspace": cache.workspace.tensors(),
-        }
-        kv = {name: nbytes(tensors) for name, tensors in buffers.items()}
-        kv["deltanet_state"] = recurrent
-        return kv, mean(cache.selected_fractions) if cache.selected_fractions else 1.0
+        logical, allocated = qwen_metrics(cache, self.arm, self._qwen)
+        fractions = cache.selected_fractions if self.arm == "D" else ()
+        return logical, allocated, mean(fractions) if fractions else 1.0

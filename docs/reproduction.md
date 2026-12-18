@@ -57,6 +57,23 @@ CUDA_VISIBLE_DEVICES=0 dcqsa-eval --model-name llama2_13b --arm D --legacy-decod
 - For CrisisFACTS, you can check your manifest size during data preparation with `--expect-count N`. Replace `N` with your expected number of eligible event days. To verify the original input hashes for Llama-2-13B, add `--parity-csv data/manifests/crisisfacts_llama2_13b_parity.csv` to the evaluation command if the CSV covers all selected IDs.
 - CrisisFACTS uses greedy decoding to EOS or 96 tokens. ROUGE-L F1 compares the prediction with the concatenated facts. Fact F1 averages token F1 over individual references. For the paired comparison, join FP16 and DCQ-SA predictions by event-day ID and keep pairs with both summaries nonempty. The overall score includes empty predictions.
 
+## KV cache storage
+
+The KV columns in Tables 7(a) and 9 give the mean logical storage per request in MiB. Table B.1 uses the same calculation at fixed lengths. Count the tokens in the cache when each request ends, then average the request totals. A scoring request caches only the prompt. For generation, add the actual number of decoding steps to the prompt length. Prefill already produces the first output token. Unused capacity and temporary workspaces do not count toward logical KV storage.
+
+Dense FP16 or BF16 attention uses `4d` bytes per cached token per KV head in each layer, where `d` is the head dimension. DCQ-SA stores all historical keys and values in INT8, two FP16 scales and an INT4 key proxy. These require `2d + 4 + d/2` bytes per token. Each KV head also has a fixed FP16 buffer for 64 tokens and two sets of page indices for the current and next steps. For a cache of length `L`, the default page budget is `S = ceil(ceil(L / 16)^(2/3))`. The total per head per layer is `L × (2d + 4 + d/2) + 64 × 4d + 8S` bytes. Sum over the KV heads and attention layers and divide by `2^20` for MiB.
+
+For Qwen3.5-4B, count only the eight global attention layers, each with four KV heads of dimension 256. The recurrent states of the 24 Gated DeltaNet layers and the routing workspace appear separately in the allocation breakdown. At 2,048 cached tokens, DCQ-SA uses 42.26 MiB of logical KV storage on this model.
+
+| Output | What it measures |
+| --- | --- |
+| `kv_bytes`, `kv_mib` | Logical KV by component and in total. A `dcqsa-bench` row covers the whole batch. |
+| `overall.kv_mean_mib` | Mean logical KV per request in a Llama `dcqsa-eval` report. For individual Qwen runs, average `kv_mib` over requests. |
+| `cache_allocated_bytes`, `cache_allocated_mib`, `overall.cache_allocated_mean_mib` | Allocated cache buffers by component, in total and averaged over requests. Use allocation for Table 2(a). |
+| `peak_allocated_gib` | Peak GPU memory allocated during the request or batch. |
+
+Generation, evaluation and benchmark reports identify this convention with `kv_accounting = logical_v1`. Start a new output file when switching from older reports that used `kv_bytes` for allocated buffers.
+
 ## Fixed-trajectory timing
 
 Use one visible GPU. The default benchmark rotates the arm order and runs five rounds. Create a UTF-8 JSON file with `id`, `input_ids` and `output`. Each input is a list of token IDs. A static batch uses a rectangular list of lists. For replay, include `reference_ids` with exactly `output` tokens for every request. Omitting it gives fixed-length greedy decoding. The original token trajectories are not bundled. A new trajectory defines a separate measurement.

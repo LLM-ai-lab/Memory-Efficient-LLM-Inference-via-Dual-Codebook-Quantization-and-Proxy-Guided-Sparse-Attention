@@ -72,3 +72,18 @@ class AblationCache(Cache):
   if self.G==1:out=out[:,:1].contiguous()
   return out.reshape(1,1,self.H*self.G,128)
  def allocation(self):return {"ablation_cache":sum(l.bytes() for l in self.layers)}
+
+ def logical(self):
+  length = self.get_seq_length()
+  heads = self.H * len(self.layers)
+  selected = math.ceil(math.ceil(length / 16) ** (2 / 3))
+  # FP16 KV uses only a key scale for its INT4 proxy. Its hot buffer is
+  # an unused kernel placeholder. Direct INT8 routing aliases the keys.
+  fp16 = self.arm == "fp16_k4"
+  return {
+   "fp16_kv" if fp16 else "codes": heads * length * (512 if fp16 else 256),
+   "scales": heads * length * (2 if fp16 else 4),
+   "proxy_or_bounds": 0 if self.arm == "int8_k8" else heads * length * 64,
+   "fp16_protected": 0 if fp16 else heads * 64 * 512,
+   "page_tables": heads * selected * 2 * 4,
+  }

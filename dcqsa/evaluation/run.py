@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 
 from ..cli import model_args
+from ..kv_metrics import KV_ACCOUNTING
 from ..runtime import ALL_METHODS, Engine, TIMING_PROTOCOL
 from .protocol import DATASETS, prompt_ids, read_jsonl, score, summarize, token_hash, write_json
 
@@ -43,7 +44,8 @@ def main():
     def local_id(path):
         return hashlib.sha256(str(path.resolve()).encode("utf-8")).hexdigest() if path else None
 
-    metadata = dict(timing_protocol=TIMING_PROTOCOL, model=args.model_name, arm=args.arm, dataset=args.dataset, limit=args.limit,
+    metadata = dict(timing_protocol=TIMING_PROTOCOL, kv_accounting=KV_ACCOUNTING,
+                    model=args.model_name, arm=args.arm, dataset=args.dataset, limit=args.limit,
                     manifest_sha256=hashlib.sha256(args.manifest.read_bytes()).hexdigest(),
                     checkpoint_id=local_id(args.model), legacy_decode=args.legacy_decode,
                     export_id=local_id(args.export), gsm8k_stop_on_question=args.gsm8k_stop_on_question,
@@ -51,7 +53,7 @@ def main():
                     parity_sha256=hashlib.sha256(args.parity_csv.read_bytes()).hexdigest() if args.parity_csv else None)
     document = json.loads(args.output.read_text()) if args.output.exists() else dict(metadata=metadata, rows=[])
     if document["metadata"] != metadata:
-        parser.error("existing output uses another protocol or checkpoint path")
+        parser.error("existing output uses another protocol or checkpoint path. Choose a new output file.")
     if document.get("complete") and len(document["rows"]) == len(records):
         print(json.dumps(document["overall"], indent=2))
         return

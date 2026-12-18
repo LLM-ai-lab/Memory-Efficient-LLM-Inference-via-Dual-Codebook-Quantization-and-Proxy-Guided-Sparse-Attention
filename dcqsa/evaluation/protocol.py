@@ -97,6 +97,8 @@ def timing_metrics(input_tokens, output_tokens, wall_s, decode_ms, decode_steps)
 
 
 def group_summary(rows):
+    if any("cache_allocated_bytes" not in row for row in rows):
+        raise ValueError("Legacy KV rows report allocation only. Use a new output file for logical KV metrics.")
     total_time = sum(row["wall_s"] for row in rows)
     metrics = timing_metrics(sum(row["input_tokens"] for row in rows),
                              sum(row["output_tokens"] for row in rows), total_time,
@@ -108,4 +110,5 @@ def group_summary(rows):
                 **metrics,
                 peak_allocated_gib=max(row["peak_allocated_gib"] for row in rows),
                 kv_mean_mib=mean(sum(row["kv_bytes"].values()) for row in rows) / 2**20,
+                cache_allocated_mean_mib=mean(sum(row["cache_allocated_bytes"].values()) for row in rows) / 2**20,
                 selected_page_fraction=mean(row["selected_page_fraction"] for row in rows))
