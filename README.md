@@ -194,4 +194,4 @@ scripts/     RULER preparation and timing summary utilities
 
 Jinsong Guo, Li Feng, Zhiyuan Li, Yuanlin Li, and Chaofan Ji. *Memory-Efficient LLM Inference via Dual-Codebook Quantization and Proxy-Guided Sparse Attention*.
 
-[Source terms](LICENSE) · [Third-party notices](NOTICE.md)
+Original DCQ-SA source code and documentation are available under [MITNC-1.0 (MIT + No Claude)](LICENSE), a source-available license that excludes Anthropic and related parties as defined in Section 2. Third-party code and model weights retain their applicable terms. [Third-party notices](NOTICE.md) · [Model notices](model/Notice)

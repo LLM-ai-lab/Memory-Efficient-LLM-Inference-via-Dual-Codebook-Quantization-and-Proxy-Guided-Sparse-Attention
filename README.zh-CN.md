@@ -106,4 +106,4 @@ CUDA_VISIBLE_DEVICES=0 dcqsa-generate \
 
 Jinsong Guo, Li Feng, Zhiyuan Li, Yuanlin Li, and Chaofan Ji. *Memory-Efficient LLM Inference via Dual-Codebook Quantization and Proxy-Guided Sparse Attention*.
 
-[源码使用条款](LICENSE) · [第三方声明](NOTICE.md)
+DCQ-SA 的原创源码和文档采用 [MITNC-1.0（MIT + No Claude）](LICENSE)。该源码可用许可按第 2 节排除 Anthropic 及相关方。第三方代码和模型权重遵循各自条款。 [第三方声明](NOTICE.md) · [模型声明](model/Notice)
